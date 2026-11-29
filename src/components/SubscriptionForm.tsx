@@ -243,26 +243,29 @@ export function SubscriptionForm({ initial, isNew, onBack, onDone, onDelete }: {
         </div>
 
         {onDelete && (
-          <AnimatePresence mode="popLayout" initial={false}>
-            {!confirmDelete ? (
-              <motion.button key="ask" className="danger-btn" onClick={() => setConfirmDelete(true)}
-                initial={{ opacity: 0, filter: 'blur(4px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, filter: 'blur(4px)' }}>
-                Delete Subscription
-              </motion.button>
-            ) : (
-              // Explicit confirmation: red card with the consequence and two clear choices.
-              <motion.div key="confirm" className="delete-confirm"
-                initial={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }} transition={{ type: 'spring', stiffness: 520, damping: 34 }}>
-                <b>Delete {s.name || 'this subscription'}?</b>
-                <small>Its charges and history will be removed. This cannot be undone.</small>
-                <div className="actions">
-                  <button className="secondary-btn" onClick={() => setConfirmDelete(false)}>Keep</button>
-                  <button className="delete-btn" onClick={onDelete}>Delete</button>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          // One box that grows into the confirmation (no swap between two blocks, so nothing jumps).
+          <motion.div className={`delete-box ${confirmDelete ? 'open' : ''}`} initial={false}
+            animate={{ height: confirmDelete ? 'auto' : 40 }} transition={{ type: 'spring', stiffness: 420, damping: 40 }}>
+            <AnimatePresence mode="popLayout" initial={false}>
+              {!confirmDelete ? (
+                <motion.button key="ask" className="danger-btn" onClick={() => setConfirmDelete(true)}
+                  initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }}>
+                  Delete Subscription
+                </motion.button>
+              ) : (
+                <motion.div key="confirm" className="delete-confirm"
+                  initial={{ opacity: 0, filter: 'blur(4px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={{ duration: 0.2, delay: 0.05 }}>
+                  <b>Delete {s.name || 'this subscription'}?</b>
+                  <small>Its charges and history will be removed. This cannot be undone.</small>
+                  <div className="actions">
+                    <button className="secondary-btn" onClick={() => setConfirmDelete(false)}>Keep</button>
+                    <button className="delete-btn" onClick={onDelete}>Delete</button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
         )}
       </div>
       <div className="form-footer">

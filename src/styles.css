@@ -381,7 +381,10 @@ input::placeholder, textarea::placeholder { color: var(--text-3); }
 .primary-btn:disabled { background: var(--card); color: var(--text-3); cursor: default; }
 .danger-btn { width: 100%; height: 40px; border-radius: var(--radius); background: var(--card); color: var(--red); font-weight: 600; margin-top: 10px; }
 .danger-btn:hover { background: rgba(255, 95, 87, 0.12); }
-.delete-confirm { margin-top: 10px; padding: 14px; border-radius: var(--radius); background: rgba(255, 95, 87, 0.12); box-shadow: inset 0 0 0 1px rgba(255, 95, 87, 0.45); text-align: center; }
+.delete-box { position: relative; overflow: hidden; margin-top: 10px; border-radius: var(--radius); background: var(--card); box-shadow: inset 0 0 0 1px transparent; transition: background 0.25s, box-shadow 0.25s; }
+.delete-box.open { background: rgba(255, 95, 87, 0.12); box-shadow: inset 0 0 0 1px rgba(255, 95, 87, 0.45); }
+.delete-box .danger-btn { margin-top: 0; background: transparent; }
+.delete-confirm { padding: 14px; text-align: center; }
 .delete-confirm b { display: block; color: var(--red); font-size: 14px; }
 .delete-confirm small { display: block; color: var(--text-2); font-size: 12px; margin: 4px 0 12px; }
 .delete-confirm .actions { display: flex; gap: 8px; }

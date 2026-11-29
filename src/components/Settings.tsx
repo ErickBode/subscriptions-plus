@@ -108,7 +108,7 @@ function Main({ onClose, go }: { onClose: () => void; go: (p: Page) => void }) {
         </div>
         <div className="footnote">Rates come from the European Central Bank and are updated automatically. They are approximate and may differ from your bank.</div>
 
-        <div className="footer-note"><span className="heart">♥</span>Subscriptions+ · Version 1.2.3</div>
+        <div className="footer-note"><span className="heart">♥</span>Subscriptions+ · Version 1.2.4</div>
       </div>
     </>
   );
