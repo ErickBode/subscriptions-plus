@@ -1,5 +1,5 @@
 import { addDays, diffDays } from './dates';
-import { pastCharges } from './schedule';
+import { lastChargeDay, pastCharges } from './schedule';
 import type { Currency, Period, Schedule, Subscription } from './types';
 
 export interface PlanSegment {
@@ -29,10 +29,9 @@ function prices(amount: number, history?: { until: string; amount: number }[]): 
   return list.filter((p, i) => i === 0 || p !== list[i - 1]);
 }
 
-/** End of the current plan: cancellation or end date, whichever comes first. */
+/** Last day of the current plan: cancellation date or the day before the end date, whichever comes first. */
 export function currentEnd(sub: Subscription): string | null {
-  const ends = [sub.endDate, sub.status !== 'active' ? sub.statusDate : undefined].filter(Boolean) as string[];
-  return ends.length ? ends.sort()[0] : null;
+  return lastChargeDay(sub);
 }
 
 /** Plans and pauses of a subscription, newest first, with what each plan charged up to today. */

@@ -34,7 +34,8 @@ export function DateField({ value, onChange, short = false }: { value: string; o
             <button className="icon-btn" onClick={() => go(1)}><ArrowRight /></button>
           </span>
         </div>
-        <div style={{ overflow: 'hidden' }}>
+        {/* Positioned so the month popped out by popLayout is clipped here, not by the fixed popover. */}
+        <div style={{ position: 'relative', overflow: 'hidden' }}>
           <AnimatePresence mode="popLayout" initial={false} custom={view.dir}>
             <motion.div key={`${view.y}-${view.m}`} className="dp-grid" custom={view.dir}
               variants={{ enter: (d: number) => ({ x: d * 60, opacity: 0 }), center: { x: 0, opacity: 1 }, exit: (d: number) => ({ x: -d * 60, opacity: 0 }) }}

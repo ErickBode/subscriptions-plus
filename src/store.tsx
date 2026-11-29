@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { fetchRates, loadData, saveData, scheduleNotifications, updateTray } from './lib/backend';
+import { fetchRates, loadData, saveData, scheduleNotifications, setAutostart, updateTray } from './lib/backend';
 import { addDays, longDate, todayISO } from './lib/dates';
 import { normalize } from './lib/defaults';
 import { formatMoney, settingsFormat } from './lib/money';
@@ -42,6 +42,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setData(d);
         // Rewrite files from older versions (e.g. with the removed Personal/Work lists).
         if (raw && 'lists' in raw) saveData(d).catch(console.error);
+        // Re-apply "Start with Windows": the registry entry can be missing (data imported or
+        // edited outside the app, startup cleaners) or point to an old path after moving the exe.
+        setAutostart(d.settings.startWithWindows).catch(console.error);
       })
       .catch(() => setData(normalize(null)));
     // Keep "today" correct when the app stays open past midnight.
@@ -81,10 +84,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     updateTray(trayText(data, today)).catch(console.error);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data === null, today]);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('true-dark', !!data?.settings.trueDark);
-  }, [data?.settings.trueDark]);
 
   if (!data) return null;
   return <Ctx.Provider value={{ data, update, refreshRates, today }}>{children}</Ctx.Provider>;

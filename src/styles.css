@@ -1,7 +1,7 @@
 :root {
-  --bg: #232323;
-  --bg-sheet: #2a2a2a;
-  --card: rgba(255, 255, 255, 0.055);
+  --bg: #000;
+  --bg-sheet: #111;
+  --card: rgba(255, 255, 255, 0.07);
   --card-strong: rgba(255, 255, 255, 0.09);
   --card-hover: rgba(255, 255, 255, 0.12);
   --sep: rgba(255, 255, 255, 0.07);
@@ -15,18 +15,11 @@
   --orange: #f0883e;
   --orange-bg: rgba(240, 136, 62, 0.16);
   --red: #ff5f57;
-  --menu-bg: rgba(48, 48, 48, 0.82);
+  --menu-bg: rgba(30, 30, 30, 0.88);
   --radius: 12px;
   --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
   --font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
   color-scheme: dark;
-}
-
-:root.true-dark {
-  --bg: #000;
-  --bg-sheet: #111;
-  --card: rgba(255, 255, 255, 0.07);
-  --menu-bg: rgba(30, 30, 30, 0.88);
 }
 
 * { box-sizing: border-box; }
@@ -378,10 +371,12 @@ input::placeholder, textarea::placeholder { color: var(--text-3); }
   color: #111;
   transition: background 0.2s, color 0.2s, opacity 0.2s;
 }
+.secondary-btn { flex: 0 0 34%; height: 42px; border-radius: var(--radius); font-weight: 600; background: var(--card-strong); color: var(--text); transition: background 0.2s; }
+.secondary-btn:hover { background: var(--card-hover); }
 .primary-btn:disabled { background: var(--card); color: var(--text-3); cursor: default; }
 .danger-btn { width: 100%; height: 40px; border-radius: var(--radius); background: var(--card); color: var(--red); font-weight: 600; margin-top: 10px; }
 .danger-btn:hover { background: rgba(255, 95, 87, 0.12); }
-.form-footer { flex: none; padding: 10px 14px 14px; background: linear-gradient(transparent, var(--bg-sheet) 30%); }
+.form-footer { flex: none; display: flex; gap: 8px; padding: 10px 14px 14px; background: linear-gradient(transparent, var(--bg-sheet) 30%); }
 textarea.notes { width: 100%; min-height: 64px; resize: none; padding: 12px; }
 .amount-input { text-align: right; width: 110px; color: var(--text); font-variant-numeric: tabular-nums; }
 .palette { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 12px; }
@@ -398,7 +393,7 @@ textarea.notes { width: 100%; min-height: 64px; resize: none; padding: 12px; }
   backdrop-filter: blur(24px) saturate(1.4);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
 }
-.dp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-weight: 600; }
+.dp-head { position: relative; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-weight: 600; }
 .dp-head .nav { display: flex; gap: 2px; }
 .dp-grid { display: grid; grid-template-columns: repeat(7, 32px); gap: 2px; text-align: center; }
 .dp-grid .wd { font-size: 9.5px; color: var(--text-3); font-weight: 600; padding-bottom: 4px; }
@@ -534,6 +529,9 @@ textarea.notes { width: 100%; min-height: 64px; resize: none; padding: 12px; }
 .trial-card .meta { display: flex; flex-direction: column; min-width: 0; }
 .trial-card b { color: var(--orange); font-size: 12px; }
 .trial-card small { color: var(--text-2); font-size: 11px; }
+/* Active subscription that ends without renewing: informative, not a warning. */
+.trial-card.ending { background: var(--card); box-shadow: inset 0 0 0 1px var(--sep); }
+.trial-card.ending b { color: var(--text); }
 
 .kv { display: flex; justify-content: space-between; align-items: center; padding: 3px 2px; font-variant-numeric: tabular-nums; }
 .kv > span:first-child { color: var(--text-2); display: flex; align-items: center; gap: 7px; }

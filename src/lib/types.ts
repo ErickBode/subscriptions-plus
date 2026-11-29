@@ -80,7 +80,6 @@ export interface Settings {
   mainCurrency: Currency;
   rounding: boolean;
   abbreviate: boolean;
-  trueDark: boolean;
   firstReminder: Reminder;
   secondReminder: Reminder;
   startWithWindows: boolean;

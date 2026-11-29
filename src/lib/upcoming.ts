@@ -48,6 +48,16 @@ export function trialsEnding(subs: Subscription[], today: string, days = 14): Tr
     .sort((a, b) => a.daysLeft - b.daysLeft);
 }
 
+export interface EndingSub { sub: Subscription; endDate: string; daysLeft: number }
+
+/** Active subscriptions with an end date still ahead: they run until then and do not renew. */
+export function endingSubs(subs: Subscription[], today: string): EndingSub[] {
+  return subs
+    .filter((s) => s.status === 'active' && s.endDate && s.endDate >= today)
+    .map((s) => ({ sub: s, endDate: s.endDate!, daysLeft: diffDays(today, s.endDate!) }))
+    .sort((a, b) => a.daysLeft - b.daysLeft);
+}
+
 export interface MonthBreakdown {
   total: number;
   paid: number;

@@ -43,6 +43,8 @@ describe('occurrences', () => {
     expect(occurrences(sub({ schedule: { kind: 'once' }, startDate: '2026-05-05' }), '2026-01-01', '2026-12-31')).toHaveLength(1);
     expect(occurrences(sub({ schedule: { kind: 'trial', days: 7 }, startDate: '2026-10-19' }), '2026-10-01', '2026-10-31')[0].date).toBe('2026-10-26');
     expect(occurrences(sub({ endDate: '2026-03-15' }), '2026-01-01', '2026-12-31')).toHaveLength(2);
+    // Ends on a billing day: access runs until then, no charge on that day.
+    expect(occurrences(sub({ endDate: '2026-03-31' }), '2026-01-01', '2026-12-31').map((o) => o.date)).toEqual(['2026-01-31', '2026-02-28']);
     expect(occurrences(sub({ status: 'canceled', statusDate: '2026-04-01' }), '2026-01-01', '2026-12-31')).toHaveLength(3);
     expect(occurrences(sub({ status: 'archived' }), '2026-01-01', '2026-12-31')).toHaveLength(0);
   });

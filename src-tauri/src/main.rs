@@ -277,7 +277,7 @@ fn main() {
                 .visible(false)
                 .focused(false)
                 .theme(Some(tauri::Theme::Dark))
-                .background_color(tauri::window::Color(42, 42, 42, 255))
+                .background_color(tauri::window::Color(17, 17, 17, 255))
                 .build()?;
 
             if !start_hidden {

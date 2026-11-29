@@ -22,7 +22,6 @@ export function defaultData(): AppData {
       mainCurrency: 'EUR',
       rounding: false,
       abbreviate: true,
-      trueDark: false,
       firstReminder: { days: 1, time: '09:00' },
       secondReminder: { days: null, time: '09:00' },
       startWithWindows: false,
@@ -38,10 +37,12 @@ export function normalize(raw: Partial<AppData> | null): AppData {
   if (!raw) return d;
   // Lists (Personal/Work) were removed in 1.2: drop them from older files.
   const { lists: _lists, ...rest } = raw as Partial<AppData> & { lists?: unknown };
+  // "True Dark Colors" became the only theme in 1.2.0: drop the old toggle.
+  const { trueDark: _trueDark, ...rawSettings } = (raw.settings ?? {}) as Partial<AppData['settings']> & { trueDark?: boolean };
   return {
     ...d,
     ...rest,
-    settings: { ...d.settings, ...raw.settings, rates: { ...d.settings.rates, ...raw.settings?.rates } },
+    settings: { ...d.settings, ...rawSettings, rates: { ...d.settings.rates, ...raw.settings?.rates } },
     categories: raw.categories?.length ? raw.categories : d.categories,
     paymentMethods: raw.paymentMethods ?? d.paymentMethods,
     subscriptions: (raw.subscriptions ?? []).map((s) => {

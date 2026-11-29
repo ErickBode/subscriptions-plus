@@ -85,7 +85,6 @@ function Main({ onClose, go }: { onClose: () => void; go: (p: Page) => void }) {
 
         <div className="section-title">Interface</div>
         <div className="group" style={{ marginTop: 0 }}>
-          <div className="row"><span className="label">True Dark Colors</span><Toggle on={s.trueDark} onChange={(trueDark) => setS({ trueDark })} /></div>
           <div className="row">
             <span className="label">Start with Windows<small>Opens in the system tray when you sign in</small></span>
             <Toggle on={s.startWithWindows} onChange={(v) => { setAutostart(v).then(() => setS({ startWithWindows: v })).catch(console.error); }} />
@@ -109,7 +108,7 @@ function Main({ onClose, go }: { onClose: () => void; go: (p: Page) => void }) {
         </div>
         <div className="footnote">Rates come from the European Central Bank and are updated automatically. They are approximate and may differ from your bank.</div>
 
-        <div className="footer-note"><span className="heart">♥</span>Subscriptions+ · Version 1.1.0</div>
+        <div className="footer-note"><span className="heart">♥</span>Subscriptions+ · Version 1.2.0</div>
       </div>
     </>
   );

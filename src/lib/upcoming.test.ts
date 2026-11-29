@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { defaultData } from './defaults';
 import type { Subscription } from './types';
-import { bigChargesAhead, monthBreakdown, relativeDay, trialsEnding, upcomingCharges } from './upcoming';
+import { bigChargesAhead, endingSubs, monthBreakdown, relativeDay, trialsEnding, upcomingCharges } from './upcoming';
 
 const sub = (over: Partial<Subscription>): Subscription => ({
   id: 'x', name: 'Test', icon: { type: 'letter' }, color: '#fff', amount: 10, currency: 'EUR',
@@ -32,6 +32,15 @@ describe('upcoming', () => {
   it('trials ending soon', () => {
     expect(trialsEnding(data.subscriptions, today)).toEqual([expect.objectContaining({ endDate: '2026-10-22', daysLeft: 3 })]);
     expect(trialsEnding(data.subscriptions, '2026-10-23')).toEqual([]);
+  });
+  it('active subscriptions that end without renewing', () => {
+    const subs = [
+      sub({ id: 'e', endDate: '2026-12-05' }),
+      sub({ id: 'past', endDate: '2026-10-01' }),
+      sub({ id: 'gone', status: 'canceled', statusDate: '2026-10-10', endDate: '2026-12-05' }),
+    ];
+    expect(endingSubs(subs, today)).toEqual([expect.objectContaining({ endDate: '2026-12-05', daysLeft: 47 })]);
+    expect(endingSubs(subs, today)[0].sub.id).toBe('e');
   });
   it('big charges ahead are annual or semiannual', () => {
     expect(bigChargesAhead(data, data.subscriptions, today).map((o) => [o.sub.id, o.date])).toEqual([['y', '2027-03-01']]);

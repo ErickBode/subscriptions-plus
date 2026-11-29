@@ -26,13 +26,15 @@ export function scheduleLabel(s: Schedule): string {
   }
 }
 
-/** Last day charges may happen (inclusive), or null when unbounded. */
-function lastChargeDay(sub: Subscription): string | null {
-  let end = sub.endDate ?? null;
-  if (sub.status !== 'active' && sub.statusDate) {
-    if (!end || sub.statusDate < end) end = sub.statusDate;
-  }
-  return end;
+/**
+ * Last day charges may happen (inclusive), or null when unbounded.
+ * `endDate` is the day the subscription ends, so nothing is charged on it
+ * (cancelled, runs until then); a cancellation date still charges on that day.
+ */
+export function lastChargeDay(sub: Subscription): string | null {
+  const ends = [sub.endDate ? addDays(sub.endDate, -1) : undefined, sub.status !== 'active' ? sub.statusDate : undefined]
+    .filter(Boolean) as string[];
+  return ends.length ? ends.sort()[0] : null;
 }
 
 /** The n-th charge date (n = 0 is the start date). */
@@ -89,7 +91,8 @@ function currentOccurrences(sub: Subscription, from: string, to: string): Occurr
 /** The current plan of `sub` as if it were `period` (same engine, period-specific fields). */
 function periodAsPlan(sub: Subscription, p: Period): Subscription {
   return {
-    ...sub, schedule: p.schedule, startDate: p.start, endDate: p.end, amount: p.amount, currency: p.currency,
+    // Period ends are inclusive (last day of the plan); endDate is the exclusive end.
+    ...sub, schedule: p.schedule, startDate: p.start, endDate: addDays(p.end, 1), amount: p.amount, currency: p.currency,
     priceHistory: p.priceHistory, paymentMethodId: p.paymentMethodId, status: 'active', statusDate: undefined, periods: undefined,
   };
 }

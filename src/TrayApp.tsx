@@ -21,9 +21,8 @@ export function TrayApp() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.classList.toggle('true-dark', !!data?.settings.trueDark);
     document.documentElement.classList.add('tray-root');
-  }, [data?.settings.trueDark]);
+  }, []);
 
   if (!data) return null;
   const today = todayISO();

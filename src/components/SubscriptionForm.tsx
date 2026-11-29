@@ -255,6 +255,7 @@ export function SubscriptionForm({ initial, isNew, onBack, onDone, onDelete }: {
         )}
       </div>
       <div className="form-footer">
+        <button className="secondary-btn" onClick={onBack}>Cancel</button>
         <button className="primary-btn" disabled={!valid} onClick={submit}>{isNew ? 'Add Subscription' : 'Save'}</button>
       </div>
     </>

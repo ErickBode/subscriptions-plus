@@ -1,10 +1,10 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useMemo, useState, type ReactNode } from 'react';
-import { addDays, MONTHS, MONTHS_SHORT, shiftMonth } from '../lib/dates';
+import { addDays, longDate, MONTHS, MONTHS_SHORT, shiftMonth } from '../lib/dates';
 import { formatMoney, formatNumber, settingsFormat, SYMBOL } from '../lib/money';
 import { monthSummary } from '../lib/stats';
 import type { Occurrence, Subscription } from '../lib/types';
-import { bigChargesAhead, monthBreakdown, relativeDay, sumMain, trialsEnding, upcomingCharges } from '../lib/upcoming';
+import { bigChargesAhead, endingSubs, monthBreakdown, relativeDay, sumMain, trialsEnding, upcomingCharges } from '../lib/upcoming';
 import { useStore } from '../store';
 import { blurSwap, CardBadge, Money, ServiceIcon, softSpring } from './ui';
 
@@ -22,6 +22,7 @@ export function UpcomingPanel({ subs, onOpen }: { subs: Subscription[]; onOpen: 
   const next30 = useMemo(() => upcomingCharges(data, subs, today, 30), [data, subs, today]);
   const week = next30.filter((o) => o.date <= addDays(today, 7));
   const trials = useMemo(() => trialsEnding(subs, today), [subs, today]);
+  const ending = useMemo(() => endingSubs(subs, today), [subs, today]);
   const big = useMemo(() => bigChargesAhead(data, subs, today).filter((o) => !next30.includes(o)), [data, subs, today, next30]);
   const [range, setRange] = useState<7 | 30>(7);
   const shown = range === 7 ? week : next30;
@@ -52,6 +53,16 @@ export function UpcomingPanel({ subs, onOpen }: { subs: Subscription[]; onOpen: 
             <span className="meta">
               <b>{t.sub.name} trial ends {t.daysLeft === 0 ? 'today' : t.daysLeft === 1 ? 'tomorrow' : `in ${t.daysLeft} days`}</b>
               <small>{t.sub.amount > 0 ? `Then ${formatMoney(t.sub.amount, t.sub.currency, fmt)} will be charged` : 'Cancel before it ends if you do not want to keep it'}</small>
+            </span>
+          </motion.button>
+        ))}
+        {ending.map((e) => (
+          <motion.button key={`end-${e.sub.id}`} className="trial-card ending" onClick={() => onOpen(e.sub)}
+            initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.94 }} transition={softSpring}>
+            <ServiceIcon sub={e.sub} size={28} />
+            <span className="meta">
+              <b>{e.sub.name} ends {e.daysLeft === 0 ? 'today' : e.daysLeft === 1 ? 'tomorrow' : e.daysLeft <= 30 ? `in ${e.daysLeft} days` : `on ${longDate(e.endDate)}`}</b>
+              <small>Active until {longDate(e.endDate)} · will not renew</small>
             </span>
           </motion.button>
         ))}
