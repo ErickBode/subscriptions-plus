@@ -58,10 +58,10 @@ export function Calendar({ year, month, direction, subs, onShift, onToday, onAdd
     const now = Date.now();
     if (now < wheelLock.current) return;
     wheelAcc.current += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (Math.abs(wheelAcc.current) > 60) {
+    if (Math.abs(wheelAcc.current) > 50) {
       onShift(wheelAcc.current > 0 ? 1 : -1);
       wheelAcc.current = 0;
-      wheelLock.current = now + 380;
+      wheelLock.current = now + 200;
     }
   };
   const drag = useRef<{ x: number; moved: boolean } | null>(null);
@@ -263,7 +263,10 @@ function DayHoverCard({ hover }: { hover: HoverState | null }) {
               <span>{formatMoney(o.amount, o.currency, fmt)}</span>
             </div>
           ))}
-          {hover.occ.length > 1 && <div className="hc-total"><span>Total</span><span>{formatMoney(total, main, fmt)}</span></div>}
+          {/* Total in the main currency, except for a single charge already in it. */}
+          {(hover.occ.length > 1 || hover.occ[0]?.currency !== main) && (
+            <div className="hc-total"><span>{hover.occ.length > 1 ? 'Total' : `In ${main}`}</span><span>{formatMoney(total, main, fmt)}</span></div>
+          )}
         </motion.div>
       )}
     </AnimatePresence>,
