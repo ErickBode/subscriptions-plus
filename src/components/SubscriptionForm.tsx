@@ -243,15 +243,26 @@ export function SubscriptionForm({ initial, isNew, onBack, onDone, onDelete }: {
         </div>
 
         {onDelete && (
-          <button className="danger-btn" onClick={() => (confirmDelete ? onDelete() : setConfirmDelete(true))}
-            onMouseLeave={() => setConfirmDelete(false)}>
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.span key={String(confirmDelete)} style={{ display: 'inline-block' }} initial={{ opacity: 0, filter: 'blur(4px)' }}
-                animate={{ opacity: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, filter: 'blur(4px)' }}>
-                {confirmDelete ? 'Click again to delete' : 'Delete Subscription'}
-              </motion.span>
-            </AnimatePresence>
-          </button>
+          <AnimatePresence mode="popLayout" initial={false}>
+            {!confirmDelete ? (
+              <motion.button key="ask" className="danger-btn" onClick={() => setConfirmDelete(true)}
+                initial={{ opacity: 0, filter: 'blur(4px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, filter: 'blur(4px)' }}>
+                Delete Subscription
+              </motion.button>
+            ) : (
+              // Explicit confirmation: red card with the consequence and two clear choices.
+              <motion.div key="confirm" className="delete-confirm"
+                initial={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, scale: 0.96, filter: 'blur(6px)' }} transition={{ type: 'spring', stiffness: 520, damping: 34 }}>
+                <b>Delete {s.name || 'this subscription'}?</b>
+                <small>Its charges and history will be removed. This cannot be undone.</small>
+                <div className="actions">
+                  <button className="secondary-btn" onClick={() => setConfirmDelete(false)}>Keep</button>
+                  <button className="delete-btn" onClick={onDelete}>Delete</button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         )}
       </div>
       <div className="form-footer">
